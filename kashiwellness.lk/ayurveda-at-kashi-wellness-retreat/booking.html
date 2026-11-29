@@ -293,15 +293,17 @@
             resize: vertical;
         }
 
-        /* Payment Mode Buttons (Advance 35%, Full 100%, Reserve Only) */
+        /* Payment Mode Buttons (Advance 35%, Full 100%, Highlighted Reserve Only) */
         .pay-mode-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
             margin-bottom: 20px;
+            align-items: stretch;
         }
 
         .pay-mode-btn {
+            position: relative;
             border: 2px solid #d6cfc2;
             background: var(--bg-light);
             color: var(--primary-color);
@@ -309,13 +311,47 @@
             padding: 16px;
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
+        }
+
+        .pay-mode-btn:hover {
+            border-color: var(--primary-color);
         }
 
         .pay-mode-btn.active {
             background: #eef5f1;
             border-color: var(--primary-color);
             box-shadow: 0 6px 16px rgba(26, 51, 40, 0.08);
+        }
+
+        /* Special Highlight for Reserve Only (Pay on Arrival) */
+        .pay-mode-btn.reserve-highlight {
+            border: 2px solid var(--accent-color);
+            background: linear-gradient(145deg, #fffdf8 0%, #f4efe4 100%);
+            box-shadow: 0 8px 22px rgba(197, 168, 128, 0.25);
+            padding-top: 24px;
+        }
+
+        .pay-mode-btn.reserve-highlight.active {
+            border: 2.5px solid var(--primary-color);
+            background: linear-gradient(145deg, #eef6f1 0%, #fdf8ec 100%);
+            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.35), 0 10px 24px rgba(26, 51, 40, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .reserve-badge {
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
         }
 
         .pay-mode-title {
@@ -399,9 +435,9 @@
         /* Reserve-Only Info Box */
         .reserve-only-box {
             display: none;
-            background: #f4f7f5;
-            border: 1px solid #c9dcd1;
-            border-left: 4px solid var(--primary-color);
+            background: #fdf8ec;
+            border: 1.5px solid var(--accent-color);
+            border-left: 5px solid var(--primary-color);
             border-radius: 14px;
             padding: 18px 20px;
             margin-bottom: 20px;
@@ -573,6 +609,37 @@
             text-decoration: none;
         }
 
+        .social-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0 14px 0;
+        }
+
+        .social-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(197, 168, 128, 0.45);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .social-icon-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
         .footer-bottom {
             text-align: center;
             padding-top: 18px;
@@ -649,7 +716,7 @@
 
     <main class="container">
         <h1 class="section-title">Online Booking</h1>
-        <p class="section-subtitle">Select your Ayurvedic treatments or safari experience, choose 35% Advance, 100% Full Payment, or Reserve Only (Pay on Arrival), and confirm via WhatsApp.</p>
+        <p class="section-subtitle">Select your Ayurvedic treatments or safari experience, choose Reserve Only (Pay on Arrival) with no upfront payment required, or pay via 35% Advance / 100% Full Payment, and confirm via WhatsApp.</p>
         <div class="divider"></div>
 
         <!-- Top Currency Toggle (USD / LKR) -->
@@ -700,17 +767,18 @@
                 <h2 class="card-heading"><i class="fas fa-file-invoice-dollar"></i> 3. Payment Option & Calculation</h2>
 
                 <div class="pay-mode-buttons">
-                    <button type="button" id="modeAdvanceBtn" class="pay-mode-btn active">
+                    <button type="button" id="modeReserveBtn" class="pay-mode-btn reserve-highlight active">
+                        <span class="reserve-badge">★ No Advance Needed • Pay on Arrival</span>
+                        <span class="pay-mode-title">Reserve Only (Pay on Arrival)</span>
+                        <span class="pay-mode-sub">Book your slot now with $0 upfront; pay when you arrive</span>
+                    </button>
+                    <button type="button" id="modeAdvanceBtn" class="pay-mode-btn">
                         <span class="pay-mode-title">35% Advance Deposit</span>
                         <span class="pay-mode-sub">Pay 35% now via transfer; pay remaining 65% on arrival</span>
                     </button>
                     <button type="button" id="modeFullBtn" class="pay-mode-btn">
                         <span class="pay-mode-title">100% Full Payment</span>
                         <span class="pay-mode-sub">Pay the complete booking amount upfront via transfer</span>
-                    </button>
-                    <button type="button" id="modeReserveBtn" class="pay-mode-btn">
-                        <span class="pay-mode-title">Reserve Only (Pay on Arrival)</span>
-                        <span class="pay-mode-sub">Book your slot now; pay full amount when you arrive</span>
                     </button>
                 </div>
 
@@ -724,7 +792,7 @@
                         <strong id="totalAmountText">$0.00</strong>
                     </div>
                     <div class="calc-row highlight">
-                        <span id="payableNowLabel">Payable Now (35% Advance):</span>
+                        <span id="payableNowLabel">Payable Now (Reserve Only):</span>
                         <span id="payableNowText">$0.00</span>
                     </div>
                     <div class="calc-row">
@@ -732,12 +800,12 @@
                         <span id="balanceDueText">$0.00</span>
                     </div>
                     <div id="balanceNote" class="balance-note">
-                        You selected the <strong>35% Advance</strong> option. Remaining balance is payable upon arrival at Araliyā Ayurveda & Wellness.
+                        You selected <strong>Reserve Only (Pay on Arrival)</strong>. Full amount is payable upon arrival. Reserved slots are held up to <strong>20 minutes</strong> past booking time.
                     </div>
                 </div>
 
                 <!-- Bank Account Details (Shown for 35% Advance & 100% Full Payment) -->
-                <div id="bankDetailsBox" class="bank-box">
+                <div id="bankDetailsBox" class="bank-box" style="display: none;">
                     <h4><i class="fas fa-university"></i> Bank Transfer Details</h4>
                     <div class="bank-grid">
                         <div><strong>Bank Name:</strong> People's Bank (Sri Lanka)</div>
@@ -750,21 +818,21 @@
                 </div>
 
                 <!-- Reserve-Only Info Box (Shown when Reserve Only is selected) -->
-                <div id="reserveOnlyBox" class="reserve-only-box">
-                    <strong>Reserve Only (Pay on Arrival):</strong> No bank transfer or payment slip is required right now. Reserved slots are held up to <strong>20 minutes</strong> past the scheduled booking time. Please arrive on time or message us on WhatsApp if you are running late.
+                <div id="reserveOnlyBox" class="reserve-only-box" style="display: block;">
+                    <strong>Reserve Only (Pay on Arrival):</strong> No payment is needed right now — simply place your booking reservation and pay when you arrive. Reserved slots are held up to <strong>20 minutes</strong> past the scheduled booking time. Please arrive on time or message us on WhatsApp if you are running late.
                 </div>
 
                 <!-- Payment Slip Upload (Required for Advance/Full; Optional for Reserve Only) -->
                 <div id="slipBox" class="slip-box">
                     <div class="form-field">
-                        <label id="slipLabel" for="paymentSlip">Upload Payment Transfer Slip / Screenshot (Photo / PDF) *</label>
-                        <input type="file" id="paymentSlip" name="paymentSlip" accept="image/*,application/pdf" required>
+                        <label id="slipLabel" for="paymentSlip">Optional Slip / Note Attachment (Not required for Pay on Arrival)</label>
+                        <input type="file" id="paymentSlip" name="paymentSlip" accept="image/*,application/pdf">
                     </div>
                     <img id="slipPreview" class="slip-preview" alt="Payment Slip Preview">
                 </div>
 
                 <button type="submit" id="submitBookingBtn" class="submit-btn">
-                    Confirm Booking & Send Slip
+                    Confirm Slot Reservation
                 </button>
 
                 <p id="bookingStatusMsg" class="status-msg"></p>
@@ -773,7 +841,7 @@
                 <div id="waConfirmBox" class="wa-confirm-box">
                     <p id="waMandatoryNote" class="wa-mandatory-note">
                         <i class="fas fa-exclamation-circle"></i>
-                        Required Final Step: Please tap the button below to send your booking details on WhatsApp (and attach your payment slip photo in WhatsApp) so we get an instant notification and confirm your slot right away.
+                        Required Final Step: Please tap the button below to send your slot reservation details on WhatsApp so we can hold your time (up to 20 mins past booking time) and confirm right away.
                     </p>
                     <a id="waConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="wa-confirm-btn">
                         <i class="fab fa-whatsapp"></i>
@@ -812,6 +880,32 @@
             </div>
         </div>
         <div class="footer-bottom">
+            <div class="social-links-row" aria-label="Social and Booking Links">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="YouTube" aria-label="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="TripAdvisor" aria-label="TripAdvisor">
+                    <i class="fab fa-tripadvisor"></i>
+                </a>
+                <a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Booking.com" aria-label="Booking.com">
+                    <span>B.</span>
+                </a>
+                <a href="https://wa.me/94779106300" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="WhatsApp" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="X (Twitter)" aria-label="X (Twitter)">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
             <p>Araliyā Ayurvedic & Wellness Retreat is a Sri Lanka Tourism Development Authority approved Ayurveda Wellness Retreat</p>
             <p>© 2026 - All Rights Reserved | Crafted with sadew❤️</p>
         </div>
@@ -834,7 +928,7 @@
         ];
 
         let currentCurrency = "USD"; // "USD" or "LKR"
-        let paymentMode = "advance"; // "advance" | "full" | "reserve"
+        let paymentMode = "reserve"; // "advance" | "full" | "reserve" (highlighted by default)
 
         function formatMoney(usdAmount) {
             if (currentCurrency === "LKR") {
